@@ -1,0 +1,39 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+
+# Environment variables
+.env*.local
+
+# Common ignores
+node_modules
+.next/
+.DS_Store
+
+# Generated TypeScript cache
+tsconfig.tsbuildinfo
+
+# Original project images — website uses optimized versions
+/public/project1/*.png
+/public/project1/4886-05/
+/public/project1/4953-09/
+/public/project1/villa-drawings/
+/public/project1/ai-concept/
+
+/public/project2/environmental-exhibition/elevations/
+/public/project2/environmental-exhibition/exploded-views/
+/public/project2/environmental-exhibition/plans/
+/public/project2/environmental-exhibition/renders/
+/public/project2/environmental-exhibition/sections/
+
+/public/project2/research-academy/elevations/
+/public/project2/research-academy/exploded-views/
+/public/project2/research-academy/plans/
+/public/project2/research-academy/renders/
+/public/project2/research-academy/sections/
+
+/public/project3/*.jpg

@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', 'Georgia', serif;
+  --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+
+  /* Brand colors */
+  --color-gold: #D9A23A;
+  --color-gold-light: #E8B84B;
+  --color-gold-dim: rgba(217,162,58,0.15);
+  --color-charcoal: #1D1D1B;
+  --color-charcoal-2: #252523;
+  --color-charcoal-3: #2E2E2C;
+  --color-cream: #F1E8D8;
+  --color-cream-2: #EDE0CC;
+
+  /* shadcn tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --font-inter: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --background: #F1E8D8;
+  --foreground: #1D1D1B;
+  --card: #ffffff;
+  --card-foreground: #1D1D1B;
+  --popover: #ffffff;
+  --popover-foreground: #1D1D1B;
+  --primary: #D9A23A;
+  --primary-foreground: #1D1D1B;
+  --secondary: #2E2E2C;
+  --secondary-foreground: #F1E8D8;
+  --muted: #EDE0CC;
+  --muted-foreground: #7a7060;
+  --accent: #D9A23A;
+  --accent-foreground: #1D1D1B;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgba(29,29,27,0.12);
+  --input: rgba(29,29,27,0.12);
+  --ring: #D9A23A;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[#1D1D1B] text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Signature font */
+.font-signature {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-weight: 600;
+}
+
+.ltr-isolate {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Blueprint grid overlay */
+.blueprint-overlay {
+  background-image: 
+    linear-gradient(rgba(217,162,58,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217,162,58,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Architectural lines overlay */
+.arch-lines {
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hover-gold-lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hover-gold-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(217,162,58,0.15);
+  border-color: rgba(217,162,58,0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

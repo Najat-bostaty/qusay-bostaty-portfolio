@@ -22,7 +22,7 @@ export default function HeroSection() {
   return (
     <section id="home" className="w-full px-0 pb-0 pt-0 sm:px-4 sm:pb-4 sm:pt-2 lg:px-0 lg:pb-0 lg:pt-0">
       <div className="mx-auto h-full w-full max-w-none lg:max-w-[1600px]">
-        <div className="relative h-[100svh] overflow-hidden rounded-none border border-white/10 bg-[#20201E] arch-lines sm:h-[100svh] sm:rounded-3xl lg:h-[calc(100svh-4rem)] lg:rounded-[2rem]">
+        <div className="relative min-h-[100svh] overflow-hidden rounded-none border border-white/10 bg-[#20201E] arch-lines sm:min-h-[100svh] sm:rounded-3xl lg:h-[calc(100svh-4rem)] lg:min-h-0 lg:rounded-[2rem]">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(217,162,58,0.12),transparent_30%),linear-gradient(135deg,#242421_0%,#1D1D1B_52%,#171715_100%)]" />
 
           <motion.div
@@ -41,7 +41,8 @@ export default function HeroSection() {
             transition={{ delay: 0.15 }}
           />
 
-          <div dir={isArabic ? 'rtl' : 'ltr'} className="relative z-10 flex flex-col items-center justify-center px-6 py-10 text-center sm:px-8 sm:py-12 lg:hidden">
+          <div dir={isArabic ? 'rtl' : 'ltr'} className="relative z-10 flex flex-col px-4 pb-8 text-center sm:px-8 sm:pb-12 lg:hidden">
+            <div className="order-2 flex flex-col items-center justify-center py-10 sm:py-12">
             <motion.p
               className="mb-5 text-[10px] font-medium uppercase tracking-[0.35em] text-[#D9A23A]"
               variants={fadeUp}
@@ -78,7 +79,7 @@ export default function HeroSection() {
             </motion.p>
 
             <motion.div
-              className="mb-8 flex flex-wrap items-center justify-center gap-3"
+              className="flex flex-wrap items-center justify-center gap-3"
               variants={fadeUp}
               initial="hidden"
               whileInView="visible"
@@ -98,22 +99,24 @@ export default function HeroSection() {
                 {content.hero.secondaryButton} <ArrowRight className={isArabic ? 'rotate-180' : ''} size={15} strokeWidth={2} />
               </a>
             </motion.div>
+            </div>
 
             <motion.div
-              className="relative mx-auto mb-8 h-[400px] w-full max-w-[360px] sm:h-[430px] sm:max-w-[360px]"
+              className="relative order-1 flex h-[calc(100svh-65px)] min-h-[560px] w-full items-center justify-center border-b border-white/[0.08]"
               variants={fadeRight}
               initial="hidden"
               whileInView="visible"
               viewport={viewportOptions}
               transition={{ delay: 0.22 }}
             >
+              <div className="relative h-[min(112vw,430px)] min-h-[340px] w-full max-w-[380px]">
               <div className="pointer-events-none absolute inset-0">
                 <Image
                   src="/hero-arch-accent.svg"
                   alt="Decorative architectural background"
                   fill
-                  className="translate-y-12 scale-[1.5] object-contain object-center opacity-70 sm:translate-y-8 sm:scale-[1.45]"
-                  sizes="340px"
+                  className="origin-bottom translate-y-12 scale-[1.5] object-contain object-bottom opacity-75"
+                  sizes="(max-width: 640px) 100vw, 380px"
                 />
               </div>
               <div className="pointer-events-none absolute right-[10%] top-[18%] h-[160px] w-[160px] rounded-full bg-[#D9A23A]/18" />
@@ -121,14 +124,15 @@ export default function HeroSection() {
                 src="/qusay-portrait.png"
                 alt={content.hero.portraitAlt}
                 fill
-                className="object-contain object-bottom "
+                className="origin-bottom scale-[1.07] object-contain object-bottom"
                 priority
-                sizes="340px"
+                sizes="(max-width: 640px) 100vw, 380px"
               />
+              </div>
             </motion.div>
 
             <motion.div
-              className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+              className="order-3 grid grid-cols-2 gap-3 sm:grid-cols-4"
               variants={staggerContainer}
               initial="hidden"
               whileInView="visible"

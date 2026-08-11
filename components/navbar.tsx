@@ -80,22 +80,22 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header dir="ltr" className="w-full px-4 py-3 sticky top-0 z-50 bg-[#1D1D1B]/95 backdrop-blur-sm border-b border-white/5 text-left">
-      <div className="max-w-[1400px] mx-auto flex flex-row items-center justify-between gap-4">
+    <header dir="ltr" className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#1D1D1B]/95 px-3 py-3 text-left backdrop-blur-sm sm:px-4">
+      <div className="mx-auto flex max-w-[1400px] flex-row items-center justify-between gap-1 sm:gap-4">
         {/* Logo */}
-        <Link href="/#home" className="flex flex-row items-center gap-3 flex-shrink-0">
-          <div className="w-10 h-10 border border-[#D9A23A] rounded-sm flex items-center justify-center relative">
+        <Link href="/#home" className="flex min-w-0 flex-row items-center gap-2 sm:gap-3">
+          <div className="relative flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-sm border border-[#D9A23A] sm:h-10 sm:w-10">
             <span className="font-serif text-[#D9A23A] font-bold text-lg leading-none">QB</span>
           </div>
-          <div className={`leading-tight ${isRtl ? 'text-right' : 'text-left'}`}>
+          <div className={`min-w-0 leading-tight ${isRtl ? 'text-right' : 'text-left'}`}>
             <div
               dir="ltr"
               style={{ unicodeBidi: 'isolate' }}
-              className="text-white font-semibold text-xs sm:text-sm tracking-[0.14em] sm:tracking-widest uppercase"
+              className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.08em] text-white sm:text-sm sm:tracking-widest"
             >
               Qusay Ghiath Bastaty
             </div>
-            <div className="text-[#D9A23A] text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em] uppercase font-sans">
+            <div className="hidden text-[9px] uppercase tracking-[0.2em] text-[#D9A23A] min-[380px]:block sm:text-[10px] sm:tracking-[0.3em]">
               {content.brand.role}
             </div>
           </div>
@@ -134,13 +134,13 @@ export default function Navbar() {
         </nav>
 
         {/* Right side */}
-        <div className="flex flex-row items-center gap-4 flex-shrink-0">
+        <div className="flex flex-shrink-0 flex-row items-center gap-1 sm:gap-4">
           {/* Language switcher */}
-          <div className="flex flex-row items-center gap-1 text-xs font-sans text-white/50">
+          <div className="flex flex-row items-center gap-0 text-[11px] text-white/50 sm:gap-1 sm:text-xs">
             <button
               type="button"
               onClick={() => setLanguage('ar')}
-              className={`rounded-full px-2 py-1 transition-colors ${language === 'ar' ? 'font-semibold text-[#D9A23A]' : 'hover:text-[#D9A23A]'}`}
+              className={`rounded-full px-1.5 py-1 transition-colors sm:px-2 ${language === 'ar' ? 'font-semibold text-[#D9A23A]' : 'hover:text-[#D9A23A]'}`}
             >
               AR
             </button>
@@ -148,7 +148,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setLanguage('en')}
-              className={`rounded-full px-2 py-1 transition-colors ${language === 'en' ? 'font-semibold text-[#D9A23A]' : 'hover:text-[#D9A23A]'}`}
+              className={`rounded-full px-1.5 py-1 transition-colors sm:px-2 ${language === 'en' ? 'font-semibold text-[#D9A23A]' : 'hover:text-[#D9A23A]'}`}
             >
               EN
             </button>
@@ -189,7 +189,7 @@ export default function Navbar() {
           <aside
             id="mobile-navigation"
             dir={isRtl ? 'rtl' : 'ltr'}
-            className={`absolute top-0 h-dvh w-[min(84vw,360px)] bg-[#232320] px-6 py-5 shadow-2xl ${isRtl ? 'right-0' : 'left-0'}`}
+            className="absolute right-0 top-0 h-dvh w-[min(84vw,360px)] bg-[#232320] px-6 py-5 shadow-2xl"
           >
             <div className="mb-10 flex items-center justify-between border-b border-white/10 pb-5">
               <span className="font-serif text-xl text-[#D9A23A]">QB</span>

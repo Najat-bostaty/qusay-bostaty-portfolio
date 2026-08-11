@@ -124,7 +124,7 @@ export default function HeroSection() {
                 src="/qusay-portrait.png"
                 alt={content.hero.portraitAlt}
                 fill
-                className="origin-bottom scale-[1.07] object-contain object-bottom"
+                className="origin-bottom scale-[1.03] object-contain object-bottom"
                 priority
                 sizes="(max-width: 640px) 100vw, 380px"
               />
